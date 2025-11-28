@@ -1,0 +1,50 @@
+# Broker Configuration File
+
+brokers:
+  # Which broker to use: 'alpaca', 'angel', or 'both'
+  active_broker: "alpaca"
+
+  # Alpaca Configuration (for paper trading)
+  alpaca:
+    api_key: "${ALPACA_API_KEY}"
+    secret_key: "${ALPACA_SECRET_KEY}"
+    base_url: "https://paper-api.alpaca.markets"
+    data_url: "https://data.alpaca.markets"
+    paper_trading: true
+    rate_limit: 200
+    enable: true
+
+  # Angel One Configuration (for production)
+  angel:
+    client_id: "${ANGEL_CLIENT_ID}"
+    client_password: "${ANGEL_CLIENT_PASSWORD}"
+    totp_secret: "${ANGEL_TOTP_SECRET}"
+    api_key: "${ANGEL_API_KEY}"
+    api_secret: "${ANGEL_API_SECRET}"
+    production: false
+    paper_trading: true
+    reconnect_attempts: 3
+    rate_limit: 100
+    enable: false
+
+# Database Configuration for both brokers
+database:
+  postgres:
+    host: "${POSTGRES_HOST}"
+    port: 5432
+    database: "trading_db"
+    user: "${POSTGRES_USER}"
+    password: "${POSTGRES_PASSWORD}"
+
+  redis:
+    host: "${REDIS_HOST}"
+    port: 6379
+    password: "${REDIS_PASSWORD}"
+    db: 0
+
+  influxdb:
+    host: "${INFLUXDB_HOST}"
+    port: 8086
+    org: "${INFLUXDB_ORG}"
+    bucket: "${INFLUXDB_BUCKET}"
+    token: "${INFLUXDB_TOKEN}"
