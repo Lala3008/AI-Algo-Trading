@@ -1,0 +1,181 @@
+# Strategy Configuration File
+
+# General Strategy Parameters
+strategies:
+  update_interval: 60  # seconds
+  technical_indicators_period: 14
+  ai_model_retrain_interval: 7  # days
+
+  # Backtesting parameters
+  backtest_start_date: "2023-01-01"
+  backtest_end_date: "2023-12-31"
+
+# Technical Analysis Strategies
+technical:
+  # EMA Crossover Strategy
+  ema_cross:
+    fast_period: 9
+    slow_period: 21
+    volume_confirmation: true
+    rsi_filter: true
+    rsi_threshold: 50
+
+  # RSI Mean Reversion Strategy
+  rsi_mean_reversion:
+    period: 14
+    oversold_level: 30
+    overbought_level: 70
+    trend_confirmation: true
+    stop_loss_atr_multiplier: 2.0
+
+  # Bollinger Bands Breakout Strategy
+  bollinger_bands:
+    period: 20
+    std_dev: 2.0
+    volume_confirmation: true
+    breakout_threshold: 0.01
+
+  # ADX Trend Strategy
+  adx_trend:
+    period: 14
+    trend_threshold: 25
+    strong_trend_threshold: 40
+
+  # VWAP Strategy
+  vwap:
+    session_start: "09:15"
+    session_end: "15:30"
+    deviation_threshold: 0.02
+
+  # Volume Profile Strategy
+  volume_profile:
+    lookback_periods: 100
+    volume_threshold: 1.5  # multiplier of average volume
+
+# Fundamental Analysis Strategies
+fundamental:
+  # PE/PB Ratio Strategy
+  pe_pb_strategy:
+    pe_threshold_low: 15
+    pe_threshold_high: 30
+    pb_threshold_low: 1.5
+    pb_threshold_high: 3.0
+    quarterly_growth_required: true
+    sector_relative: true
+
+  # ROE/ROCE Strategy
+  roe_roce_strategy:
+    roe_minimum: 15.0
+    roce_minimum: 18.0
+    debt_equity_max: 2.0
+    current_ratio_min: 1.5
+
+  # News Sentiment Strategy
+  news_sentiment:
+    positive_threshold: 0.6
+    negative_threshold: -0.6
+    confidence_minimum: 0.7
+    fake_news_filter: true
+
+# AI/ML Models
+ai_models:
+  # XGBoost Signal Generator
+  xgboost:
+    # Feature Engineering
+    lookback_period: 60
+    technical_features: ["ema", "rsi", "macd", "bollinger", "atr", "volume"]
+    time_features: ["hour", "day_of_week", "month"]
+
+    # Model Parameters
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+
+    # Training Parameters
+    train_window_days: 365
+    validation_split: 0.2
+    retrain_frequency_days: 7
+
+    # Signal Generation
+    prediction_threshold: 0.6
+    minimum_return_threshold: 0.005  # 0.5%
+
+  # LSTM Neural Network
+  lstm:
+    # Architecture
+    sequence_length: 60
+    lstm_units: [128, 64]
+    dropout_rate: 0.2
+    dense_units: 32
+
+    # Training Parameters
+    batch_size: 32
+    epochs: 100
+    learning_rate: 0.001
+    validation_split: 0.2
+
+    # Features
+    price_features: ["open", "high", "low", "close", "volume"]
+    technical_features: ["rsi", "macd", "bollinger_position", "atr"]
+
+    # Prediction Horizon
+    prediction_horizon_minutes: [5, 15, 30, 60]
+    confidence_threshold: 0.7
+
+# Combined/Hybrid Strategies
+combined:
+  # Technical + Fundamental Hybrid
+  technical_fundamental:
+    technical_weight: 0.6
+    fundamental_weight: 0.4
+    ai_confirmation_weight: 0.2
+
+    # Signal Scoring (1-10 scale)
+    signal_strength_min: 6
+    confidence_min: 0.65
+
+    # Multi-timeframe Confirmation
+    timeframes: ["1m", "5m", "15m"]
+    min_timeframes_agree: 2
+
+    # Risk-adjusted Sizing
+    volatility_adjustment: true
+    correlation_adjustment: true
+
+# Execution Strategy
+execution:
+  # Order Types
+  preferred_order_type: "LIMIT"
+  market_order_conditions: ["high_volatility", "stop_loss_trigger"]
+
+  # Timing
+  order_execution_delay: 0.1  # seconds
+  retry_attempts: 3
+  retry_backoff: 1.0  # seconds
+
+  # Slippage Management
+  max_slippage_percent: 0.1
+  slippage_adjustment: true
+
+  # Market Impact
+  large_order_threshold: 0.05  # 5% of average volume
+  large_order_split: true
+  split_time_interval: 60  # seconds
+
+# Market Regime Detection
+regime:
+  # Bull/Bear Market Detection
+  bull_market_threshold: 200  # days SMA
+  bear_market_threshold: 200
+
+  # Volatility Regimes
+  low_vol_threshold: 0.01
+  high_vol_threshold: 0.03
+
+  # Trend Detection
+  trend_period: 50
+  trend_strength_threshold: 0.7
+
+  # Strategy Adaptation
+  adapt_to_regime: true
+  regime_filter_strength: 0.5

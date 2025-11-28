@@ -1,0 +1,116 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-algo-trading"
+version = "1.0.0"
+description = "Complete autonomous intraday AI algorithmic trading system for India"
+authors = [
+    {name = "AI Trading System", email = "trading@example.com"}
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "alpaca-trade-api>=3.0.0",
+    "smartapi-python>=1.3.0",
+    "yfinance>=0.2.0",
+    "websocket-client>=1.5.0",
+    "requests>=2.28.0",
+    "aiohttp>=3.8.0",
+    "ta-lib>=0.4.25",
+    "ta>=0.10.0",
+    "pandas-ta>=0.3.14b0",
+    "scikit-learn>=1.3.0",
+    "xgboost>=1.7.0",
+    "tensorflow>=2.12.0",
+    "torch>=2.0.0",
+    "redis>=4.5.0",
+    "psycopg2-binary>=2.9.0",
+    "sqlalchemy>=2.0.0",
+    "influxdb-client>=1.36.0",
+    "streamlit>=1.24.0",
+    "flask>=2.3.0",
+    "plotly>=5.14.0",
+    "bokeh>=2.4.3",
+    "pyyaml>=6.0.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "python-telegram-bot>=20.3.0",
+    "schedule>=1.2.0",
+    "pytz>=2023.3",
+    "python-dateutil>=2.8.0",
+    "prometheus-client>=0.16.0",
+    "structlog>=23.1.0",
+    "cryptography>=41.0.0",
+    "aiofiles>=23.1.0",
+    "sympy>=1.12.0",
+    "statsmodels>=0.14.0",
+    "cvxpy>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.3.0",
+    "flake8>=6.0.0",
+    "mypy>=1.3.0",
+]
+docs = [
+    "sphinx>=6.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+]
+
+[project.scripts]
+run-trading = "scripts.run_trading:main"
+run-backtest = "scripts.run_backtest:main"
+run-paper = "scripts.run_paper_trading:main"
+
+[tool.setuptools.packages.find]
+include = ["*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py39']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=core --cov-report=term-missing"
